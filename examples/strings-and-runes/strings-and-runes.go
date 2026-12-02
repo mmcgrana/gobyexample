@@ -1,8 +1,6 @@
-// A Go string is a read-only slice of bytes. The language
-// and the standard library treat strings specially - as
-// containers of text encoded in [UTF-8](https://en.wikipedia.org/wiki/UTF-8).
-// In other languages, strings are made of "characters".
-// In Go, the concept of a character is called a `rune` - it's
+// A Go string is an immutable sequence of bytes. It can hold
+// arbitrary bytes, but text in Go source is encoded in
+// [UTF-8](https://en.wikipedia.org/wiki/UTF-8). A `rune` is
 // an integer that represents a Unicode code point.
 // [This Go blog post](https://go.dev/blog/strings) is a good
 // introduction to the topic.
@@ -18,12 +16,11 @@ func main() {
 
 	// `s` is a `string` assigned a literal value
 	// representing the word "hello" in the Thai
-	// language. Go string literals are UTF-8
-	// encoded text.
+	// language.
 	const s = "สวัสดี"
 
-	// Since strings are equivalent to `[]byte`, this
-	// will produce the length of the raw bytes stored within.
+	// `len` counts bytes. Each of the six runes in this
+	// string is encoded as three bytes.
 	fmt.Println("Len:", len(s))
 
 	// Indexing into a string produces the raw byte values at
@@ -38,10 +35,10 @@ func main() {
 	// the `utf8` package. Note that the run-time of
 	// `RuneCountInString` depends on the size of the string,
 	// because it has to decode each UTF-8 rune sequentially.
-	// Some Thai characters are represented by UTF-8 code points
-	// that can span multiple bytes, so the result of this count
-	// may be surprising.
+	// A byte escape can put a byte in a string that isn't
+	// valid UTF-8. Use `utf8.ValidString` to check.
 	fmt.Println("Rune count:", utf8.RuneCountInString(s))
+	fmt.Println("Valid UTF-8:", utf8.ValidString("\xff"))
 
 	// A `range` loop handles strings specially and decodes
 	// each `rune` along with its offset in the string.
