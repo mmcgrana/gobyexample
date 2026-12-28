@@ -5,10 +5,10 @@ wrote 7 bytes
 wrote 9 bytes
 
 # Then check the contents of the written files.
-$ cat /tmp/dat1
+$ cat "${TMPDIR:-/tmp}/dat1"
 hello
 go
-$ cat /tmp/dat2
+$ cat "${TMPDIR:-/tmp}/dat2"
 some
 writes
 buffered

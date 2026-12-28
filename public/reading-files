@@ -254,8 +254,8 @@ be scheduled immediately after <code>Open</code>ing with
           </td>
           <td class="code leading">
             
-          <pre class="chroma"><code><span class="line"><span class="cl"><span class="gp">$</span> echo &#34;hello&#34; &gt; /tmp/dat
-</span></span><span class="line"><span class="cl"><span class="gp">$</span> echo &#34;go&#34; &gt;&gt;   /tmp/dat
+          <pre class="chroma"><code><span class="line"><span class="cl"><span class="gp">$</span> echo &#34;hello&#34; &gt; &#34;${TMPDIR:-/tmp}/dat&#34;
+</span></span><span class="line"><span class="cl"><span class="gp">$</span> echo &#34;go&#34; &gt;&gt;   &#34;${TMPDIR:-/tmp}/dat&#34;
 </span></span><span class="line"><span class="cl"><span class="gp">$</span> go run reading-files.go
 </span></span><span class="line"><span class="cl"><span class="go">hello
 </span></span></span><span class="line"><span class="cl"><span class="go">go

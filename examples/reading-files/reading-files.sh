@@ -1,5 +1,5 @@
-$ echo "hello" > /tmp/dat
-$ echo "go" >>   /tmp/dat
+$ echo "hello" > "${TMPDIR:-/tmp}/dat"
+$ echo "go" >>   "${TMPDIR:-/tmp}/dat"
 $ go run reading-files.go
 hello
 go

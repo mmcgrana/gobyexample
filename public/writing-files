@@ -229,10 +229,10 @@ been applied to the underlying writer.</p>
           </td>
           <td class="code leading">
             
-          <pre class="chroma"><code><span class="line"><span class="cl"><span class="gp">$</span> cat /tmp/dat1
+          <pre class="chroma"><code><span class="line"><span class="cl"><span class="gp">$</span> cat &#34;${TMPDIR:-/tmp}/dat1&#34;
 </span></span><span class="line"><span class="cl"><span class="go">hello
 </span></span></span><span class="line"><span class="cl"><span class="go">go
-</span></span></span><span class="line"><span class="cl"><span class="go"></span><span class="gp">$</span> cat /tmp/dat2
+</span></span></span><span class="line"><span class="cl"><span class="go"></span><span class="gp">$</span> cat &#34;${TMPDIR:-/tmp}/dat2&#34;
 </span></span><span class="line"><span class="cl"><span class="go">some
 </span></span></span><span class="line"><span class="cl"><span class="go">writes
 </span></span></span><span class="line"><span class="cl"><span class="go">buffered</span></span></span></code></pre>
